@@ -407,6 +407,10 @@ h3 span {
   color: var(--color-text-light);
 }
 
+.benefits .info-card p {
+  font-size: 15px;
+}
+
 /* =========================================
    7. FUNCIONALIDADES
 ========================================= */
@@ -594,6 +598,7 @@ h3 span {
 
 .feature-tooltip p {
     position: relative;
+    font-size: 15px;
     line-height: 1.5;
 }
 
@@ -697,6 +702,10 @@ h3 span {
 
     .feature-tooltip {
         width: 155px;
+        font-size: 11px;
+    }
+
+    .feature-tooltip p {
         font-size: 11px;
     }
 
