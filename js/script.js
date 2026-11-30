@@ -5,6 +5,82 @@
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 const navItems = document.querySelectorAll(".nav-link");
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+const carouselAnimationStates = new WeakMap();
+
+const cancelCarouselAnimation = (track) => {
+  const animation = carouselAnimationStates.get(track);
+
+  if (!animation) return;
+
+  cancelAnimationFrame(animation.frame);
+  track.style.scrollBehavior = animation.originalScrollBehavior;
+  track.style.scrollSnapType = animation.originalScrollSnapType;
+  carouselAnimationStates.delete(track);
+};
+
+const scrollCarouselBy = (track, distance) => {
+  cancelCarouselAnimation(track);
+
+  const originalScrollBehavior = track.style.scrollBehavior;
+  const originalScrollSnapType = track.style.scrollSnapType;
+  track.style.scrollBehavior = "auto";
+  track.style.scrollSnapType = "none";
+
+  const start = track.scrollLeft;
+  const maxScrollLeft = track.scrollWidth - track.clientWidth;
+  const target = Math.max(0, Math.min(maxScrollLeft, start + distance));
+
+  if (prefersReducedMotion || Math.abs(target - start) < 1) {
+    track.scrollLeft = target;
+    track.style.scrollBehavior = originalScrollBehavior;
+    track.style.scrollSnapType = originalScrollSnapType;
+    return;
+  }
+
+  const duration = 650;
+  const startTime = performance.now();
+  const animation = {
+    frame: 0,
+    originalScrollBehavior,
+    originalScrollSnapType,
+  };
+
+  const animate = (currentTime) => {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    const easedProgress =
+      progress < 0.5
+        ? 4 * progress ** 3
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+    track.scrollLeft = start + (target - start) * easedProgress;
+
+    if (progress < 1) {
+      animation.frame = requestAnimationFrame(animate);
+      return;
+    }
+
+    track.style.scrollBehavior = originalScrollBehavior;
+    track.style.scrollSnapType = originalScrollSnapType;
+    carouselAnimationStates.delete(track);
+  };
+
+  carouselAnimationStates.set(track, animation);
+  animation.frame = requestAnimationFrame(animate);
+};
+
+const cancelCarouselAnimationOnInteraction = (track) => {
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((eventName) => {
+    track.addEventListener(
+      eventName,
+      () => cancelCarouselAnimation(track),
+      { passive: true },
+    );
+  });
+};
 
 // =========================================
 // 2. MENÚ RESPONSIVE
@@ -80,7 +156,113 @@ roleButtons.forEach((button) => {
 });
 
 // =========================================
-// 5. AÑO AUTOMÁTICO DEL FOOTER
+// 5. CARRUSEL DE ROLES DEL SISTEMA
+// =========================================
+
+const rolesTrack = document.querySelector(".roles-track");
+const rolesCarouselButtons = document.querySelectorAll(
+  ".roles-carousel-button",
+);
+
+if (rolesTrack && rolesCarouselButtons.length) {
+  const [previousRoleButton, nextRoleButton] = rolesCarouselButtons;
+  cancelCarouselAnimationOnInteraction(rolesTrack);
+
+  const updateRolesCarouselButtons = () => {
+    const maxScrollLeft = rolesTrack.scrollWidth - rolesTrack.clientWidth;
+
+    previousRoleButton.disabled = rolesTrack.scrollLeft <= 1;
+    nextRoleButton.disabled = rolesTrack.scrollLeft >= maxScrollLeft - 1;
+  };
+
+  rolesCarouselButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const direction = Number(button.dataset.direction);
+
+      scrollCarouselBy(rolesTrack, direction * rolesTrack.clientWidth);
+    });
+  });
+
+  rolesTrack.addEventListener("scroll", updateRolesCarouselButtons, {
+    passive: true,
+  });
+  window.addEventListener("resize", updateRolesCarouselButtons);
+  updateRolesCarouselButtons();
+}
+
+// =========================================
+// 6. VISTA AMPLIADA DE IMÁGENES DEL SISTEMA
+// =========================================
+
+const roleImages = document.querySelectorAll(".role-images img");
+let activeImageModal = null;
+let activeImageSource = null;
+let suppressImageFocus = false;
+
+const closeImageModal = () => {
+  if (!activeImageModal) return;
+
+  const shouldRestoreFocus = activeImageModal.contains(document.activeElement);
+  activeImageModal?.remove();
+  activeImageModal = null;
+  const source = activeImageSource;
+  activeImageSource = null;
+
+  if (shouldRestoreFocus && source?.isConnected) {
+    suppressImageFocus = true;
+    source.focus({ preventScroll: true });
+    suppressImageFocus = false;
+  }
+};
+
+roleImages.forEach((image) => {
+  const openImageModal = (event) => {
+    if (activeImageModal) return;
+
+    const modal = document.createElement("div");
+    modal.className = "image-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", image.alt);
+
+    const enlargedImage = image.cloneNode();
+    enlargedImage.tabIndex = -1;
+    enlargedImage.addEventListener("mouseleave", closeImageModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeImageModal();
+    });
+
+    modal.append(enlargedImage);
+    document.body.append(modal);
+    activeImageModal = modal;
+    activeImageSource = image;
+
+    if (event.type === "focus") enlargedImage.focus();
+  };
+
+  image.addEventListener("mouseenter", openImageModal);
+  image.addEventListener("focus", (event) => {
+    if (!suppressImageFocus) openImageModal(event);
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!activeImageModal) return;
+
+  if (event.key === "Escape") {
+    closeImageModal();
+  } else if (
+    event.key === "Tab" &&
+    activeImageModal.contains(document.activeElement)
+  ) {
+    event.preventDefault();
+    activeImageModal.querySelector("img").focus();
+  }
+});
+
+// =========================================
+// 7. AÑO AUTOMÁTICO DEL FOOTER
 // =========================================
 
 const currentYear = document.getElementById("current-year");
@@ -88,7 +270,7 @@ const currentYear = document.getElementById("current-year");
 currentYear.textContent = new Date().getFullYear();
 
 // =========================================
-// 6. ENLACES PENDIENTES
+// 8. ENLACES PENDIENTES
 // =========================================
 
 const pendingLinks = document.querySelectorAll(".pending-link");
@@ -101,15 +283,22 @@ pendingLinks.forEach((link) => {
   });
 });
 
+const linkedinLinks = document.querySelectorAll(
+  '.team-member[href*="linkedin.com"]',
+);
+
+linkedinLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.open(link.href, "_blank", "noopener,noreferrer");
+  });
+});
+
 // =========================================
-// 7. SCROLL SUAVE PERSONALIZADO
+// 9. SCROLL SUAVE PERSONALIZADO
 // =========================================
 
 const SCROLL_DURATION = 900; // milisegundos: más alto = más lento
-
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)",
-).matches;
 
 const header = document.querySelector(".header");
 
@@ -159,7 +348,7 @@ document.addEventListener("click", (event) => {
 });
 
 // =========================================
-// 8. APARICIÓN AL HACER SCROLL
+// 10. APARICIÓN AL HACER SCROLL
 // =========================================
 
 // Elementos que aparecen con fade + subida al entrar en pantalla.
@@ -207,7 +396,7 @@ if (!prefersReducedMotion) {
 }
 
 // =========================================
-// 9. EFECTO DEL HERO AL BAJAR
+// 11. EFECTO DEL HERO AL BAJAR
 // =========================================
 
 // Guarda en --hero-progress un valor de 0 a 1 según cuánto se bajó del hero.
