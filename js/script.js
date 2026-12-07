@@ -1,376 +1,575 @@
 // =========================================
-// 1. ELEMENTOS DEL DOM
+// 1. CONFIGURACIÓN GENERAL
 // =========================================
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-const navItems = document.querySelectorAll(".nav-link");
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-const carouselAnimationStates = new WeakMap();
-
-const cancelCarouselAnimation = (track) => {
-  const animation = carouselAnimationStates.get(track);
-
-  if (!animation) return;
-
-  cancelAnimationFrame(animation.frame);
-  track.style.scrollBehavior = animation.originalScrollBehavior;
-  track.style.scrollSnapType = animation.originalScrollSnapType;
-  carouselAnimationStates.delete(track);
-};
-
-const scrollCarouselBy = (track, distance) => {
-  cancelCarouselAnimation(track);
-
-  const originalScrollBehavior = track.style.scrollBehavior;
-  const originalScrollSnapType = track.style.scrollSnapType;
-  track.style.scrollBehavior = "auto";
-  track.style.scrollSnapType = "none";
-
-  const start = track.scrollLeft;
-  const maxScrollLeft = track.scrollWidth - track.clientWidth;
-  const target = Math.max(0, Math.min(maxScrollLeft, start + distance));
-
-  if (prefersReducedMotion || Math.abs(target - start) < 1) {
-    track.scrollLeft = target;
-    track.style.scrollBehavior = originalScrollBehavior;
-    track.style.scrollSnapType = originalScrollSnapType;
-    return;
-  }
-
-  const duration = 650;
-  const startTime = performance.now();
-  const animation = {
-    frame: 0,
-    originalScrollBehavior,
-    originalScrollSnapType,
-  };
-
-  const animate = (currentTime) => {
-    const progress = Math.min((currentTime - startTime) / duration, 1);
-    const easedProgress =
-      progress < 0.5
-        ? 4 * progress ** 3
-        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-    track.scrollLeft = start + (target - start) * easedProgress;
-
-    if (progress < 1) {
-      animation.frame = requestAnimationFrame(animate);
-      return;
-    }
-
-    track.style.scrollBehavior = originalScrollBehavior;
-    track.style.scrollSnapType = originalScrollSnapType;
-    carouselAnimationStates.delete(track);
-  };
-
-  carouselAnimationStates.set(track, animation);
-  animation.frame = requestAnimationFrame(animate);
-};
-
-const cancelCarouselAnimationOnInteraction = (track) => {
-  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((eventName) => {
-    track.addEventListener(
-      eventName,
-      () => cancelCarouselAnimation(track),
-      { passive: true },
-    );
-  });
-};
+const header = document.querySelector(".site-header");
 
 // =========================================
 // 2. MENÚ RESPONSIVE
 // =========================================
 
-menuToggle.addEventListener("click", () => {
-  menuToggle.classList.toggle("active");
-  navLinks.classList.toggle("open");
+const navbarToggler = document.querySelector(".navbar-toggler");
+const mainNavbar = document.getElementById("mainNavbar");
 
-  const isOpen = navLinks.classList.contains("open");
-
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
-
-// Cerrar menú al seleccionar cualquier enlace (incluye el botón "Contactanos")
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle.classList.remove("active");
-    navLinks.classList.remove("open");
-
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-// =========================================
-// 3. NAVEGACIÓN ACTIVA
-// =========================================
-
-const sections = document.querySelectorAll("main section[id]");
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const currentId = entry.target.id;
-
-        navItems.forEach((link) => {
-          link.classList.remove("active");
-
-          if (link.getAttribute("href") === `#${currentId}`) {
-            link.classList.add("active");
-          }
-        });
-      }
-    });
-  },
-  {
-    rootMargin: "-25% 0px -60% 0px",
-  },
-);
-
-sections.forEach((section) => {
-  observer.observe(section);
-});
-
-// =========================================
-// 4. DESPLEGABLES DE LOS PERFILES
-// =========================================
-
-const roleButtons = document.querySelectorAll(".role-toggle");
-
-roleButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const roleCard = button.closest(".role-card");
-
-    roleCard.classList.toggle("open");
-
-    const isOpen = roleCard.classList.contains("open");
-
-    button.setAttribute("aria-expanded", isOpen);
-  });
-});
-
-// =========================================
-// 5. CARRUSEL DE ROLES DEL SISTEMA
-// =========================================
-
-const rolesTrack = document.querySelector(".roles-track");
-const rolesCarouselButtons = document.querySelectorAll(
-  ".roles-carousel-button",
-);
-
-if (rolesTrack && rolesCarouselButtons.length) {
-  const [previousRoleButton, nextRoleButton] = rolesCarouselButtons;
-  cancelCarouselAnimationOnInteraction(rolesTrack);
-
-  const updateRolesCarouselButtons = () => {
-    const maxScrollLeft = rolesTrack.scrollWidth - rolesTrack.clientWidth;
-
-    previousRoleButton.disabled = rolesTrack.scrollLeft <= 1;
-    nextRoleButton.disabled = rolesTrack.scrollLeft >= maxScrollLeft - 1;
+if (navbarToggler && mainNavbar) {
+  const closeNav = () => {
+    mainNavbar.classList.remove("show");
+    navbarToggler.setAttribute("aria-expanded", "false");
   };
 
-  rolesCarouselButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const direction = Number(button.dataset.direction);
-
-      scrollCarouselBy(rolesTrack, direction * rolesTrack.clientWidth);
-    });
+  navbarToggler.addEventListener("click", () => {
+    const isOpen = mainNavbar.classList.toggle("show");
+    navbarToggler.setAttribute("aria-expanded", String(isOpen));
   });
 
-  rolesTrack.addEventListener("scroll", updateRolesCarouselButtons, {
-    passive: true,
+  mainNavbar.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNav);
   });
-  window.addEventListener("resize", updateRolesCarouselButtons);
-  updateRolesCarouselButtons();
+
+  document.addEventListener("click", (event) => {
+    if (
+      mainNavbar.classList.contains("show") &&
+      !mainNavbar.contains(event.target) &&
+      !navbarToggler.contains(event.target)
+    ) {
+      closeNav();
+    }
+  });
 }
 
 // =========================================
-// 6. VISTA AMPLIADA DE IMÁGENES DEL SISTEMA
+// 3. NAVEGACIÓN ACTIVA AL SCROLLEAR
 // =========================================
 
-const roleImages = document.querySelectorAll(".role-images img");
-let activeImageModal = null;
-let activeImageSource = null;
-let suppressImageFocus = false;
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".site-header .nav-link");
 
-const closeImageModal = () => {
-  if (!activeImageModal) return;
+if (sections.length && navItems.length) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const currentId = entry.target.id;
+        navItems.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentId}`,
+          );
+        });
+      });
+    },
+    { rootMargin: "-25% 0px -60% 0px" },
+  );
 
-  const shouldRestoreFocus = activeImageModal.contains(document.activeElement);
-  activeImageModal?.remove();
-  activeImageModal = null;
-  const source = activeImageSource;
-  activeImageSource = null;
+  sections.forEach((section) => navObserver.observe(section));
+}
 
-  if (shouldRestoreFocus && source?.isConnected) {
-    suppressImageFocus = true;
-    source.focus({ preventScroll: true });
-    suppressImageFocus = false;
-  }
+// =========================================
+// 4. NUESTRO SISTEMA (TABS + CARRUSEL + DIALOG)
+// =========================================
+
+const ROLES_DATA = {
+  mozos: {
+    roleTitle: "ROL: Mozos",
+    iconClass: "bi-person-badge",
+    description:
+      "Tomá pedidos desde una tablet en segundos, asigná consumos individuales a la pulsera NFC de cada comensal y visualizá el estado de tus mesas en tiempo real.",
+    highlights: [
+      "Toma de pedidos rápida sin errores de escritura",
+      "Asociación directa a pulsera NFC por cliente",
+      "Alertas instantáneas cuando un plato está listo",
+    ],
+    slides: [
+      {
+        title: "Vista de Salón y Mesas",
+        caption:
+          "Visualizá mesas libres, ocupadas y pedidos en tiempo real desde la tablet.",
+        image: "img/system/mozo1.png",
+      },
+      {
+        title: "Toma de Pedidos y Pulsera NFC",
+        caption:
+          "Cargá platos al instante y asocialos a la pulsera NFC de cada cliente.",
+        image: "img/system/mozo2.png",
+      },
+    ],
+  },
+  cocinero: {
+    roleTitle: "ROL: Cocinero",
+    iconClass: "bi-fire",
+    description:
+      "Recibí comandas digitales organizadas por orden de llegada y prioridad. Olvidate de los tickets de papel ilegibles y notificá al mozo apenas el plato sale.",
+    highlights: [
+      "Pantalla KDS ordenada por tiempos de espera",
+      "Detalle claro de alergias y modificaciones",
+      "Notificación automática al salón al marcar listo",
+    ],
+    slides: [
+      {
+        title: "Tablero de Comandas en Cocina",
+        caption:
+          "Cada pedido aparece ordenado por mesa, horario y estado de preparación.",
+        image: "img/system/Cocina1.png",
+      },
+      {
+        title: "Control de Preparación y Entrega",
+        caption:
+          "Marcá platos como listos para avisar al mozo de forma inmediata.",
+        image: "img/system/cocina2.png",
+      },
+    ],
+  },
+  cajero: {
+    roleTitle: "ROL: Cajero",
+    iconClass: "bi-credit-card",
+    description:
+      "Cobrá mesas grupales en segundos leyendo la pulsera NFC de cada persona o unificando consumos. Cierre de caja transparente y sin cuentas manuales.",
+    highlights: [
+      "Lectura instantánea de consumos por pulsera NFC",
+      "División automática o pago grupal flexible",
+      "Arqueo de caja y medios de pago centralizados",
+    ],
+    slides: [
+      {
+        title: "Cobro Express por Pulsera NFC",
+        caption:
+          "Consultá y cobrá el consumo exacto asociado a cada pulsera en segundos.",
+        image: "img/system/caja1.png",
+      },
+      {
+        title: "Gestión de Caja y Cuentas",
+        caption:
+          "Dividí o unificá cuentas de mesas grupales sin cálculos manuales.",
+        image: "img/system/caja2.png",
+      },
+    ],
+  },
+  dueno: {
+    roleTitle: "ROL: Dueño",
+    iconClass: "bi-bar-chart-line",
+    description:
+      "Supervisá tu restaurante desde cualquier lugar con métricas en vivo, historial de movimientos, platos más vendidos y rendimiento por turno y mozo.",
+    highlights: [
+      "Dashboard de ventas y ticket promedio en tiempo real",
+      "Auditoría completa de cada movimiento operativo",
+      "Reportes por horario pico, rotación y productos",
+    ],
+    slides: [
+      {
+        title: "Panel de Administración y Métricas",
+        caption:
+          "Monitoreá ventas, mesas activas y rendimiento operativo en tiempo real.",
+        image: "img/system/admin1.png",
+      },
+      {
+        title: "Control Operativo y Reportes",
+        caption:
+          "Seguimiento detallado de movimientos, productos y gestión del local.",
+        image: "img/system/admin2.png",
+      },
+    ],
+  },
 };
 
-roleImages.forEach((image) => {
-  const openImageModal = (event) => {
-    if (activeImageModal) return;
+const systemTabs = document.querySelectorAll(".system-tab");
+const systemRolePill = document.getElementById("system-role-pill");
+const systemRoleTitle = document.getElementById("system-role-title");
+const systemRoleDesc = document.getElementById("system-role-desc");
+const systemHighlights = document.getElementById("system-highlights");
+const systemCarouselCard = document.getElementById("system-carousel-card");
+const systemSlideTrigger = document.getElementById("system-slide-trigger");
+const systemSlideImg = document.getElementById("system-slide-img");
+const systemSlideTitle = document.getElementById("system-slide-title");
+const systemSlideCaption = document.getElementById("system-slide-caption");
+const systemDots = document.getElementById("system-dots");
+const systemPrevBtn = document.getElementById("system-prev-btn");
+const systemNextBtn = document.getElementById("system-next-btn");
 
-    const modal = document.createElement("div");
-    modal.className = "image-modal";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-label", image.alt);
+const systemLightboxEl = document.getElementById("system-lightbox");
+const lightboxCloseBtn = document.getElementById("lightbox-close");
+const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxDesc = document.getElementById("lightbox-desc");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCounter = document.getElementById("lightbox-counter");
+const lightboxPrevBtn = document.getElementById("lightbox-prev");
+const lightboxNextBtn = document.getElementById("lightbox-next");
 
-    const enlargedImage = image.cloneNode();
-    enlargedImage.tabIndex = -1;
-    enlargedImage.addEventListener("mouseleave", closeImageModal);
+if (systemTabs.length && systemSlideImg) {
+  let activeRoleKey = "mozos";
+  let currentSlideIndex = 0;
+  let isCarouselPaused = false;
+  let isLightboxOpen = false;
 
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeImageModal();
-    });
+  const getActiveRole = () => ROLES_DATA[activeRoleKey];
 
-    modal.append(enlargedImage);
-    document.body.append(modal);
-    activeImageModal = modal;
-    activeImageSource = image;
-
-    if (event.type === "focus") enlargedImage.focus();
+  const syncLightbox = () => {
+    if (!isLightboxOpen) return;
+    const role = getActiveRole();
+    const slide = role.slides[currentSlideIndex];
+    lightboxTitle.textContent = slide.title;
+    lightboxDesc.textContent = `${role.roleTitle} — ${slide.caption}`;
+    lightboxImg.src = slide.image;
+    lightboxImg.alt = slide.title;
+    lightboxCounter.textContent = `Imagen ${currentSlideIndex + 1} de ${role.slides.length}`;
   };
 
-  image.addEventListener("mouseenter", openImageModal);
-  image.addEventListener("focus", (event) => {
-    if (!suppressImageFocus) openImageModal(event);
+  const renderSlide = () => {
+    const role = getActiveRole();
+    const slide = role.slides[currentSlideIndex];
+    if (!slide) return;
+
+    systemSlideImg.src = slide.image;
+    systemSlideImg.alt = slide.title;
+    systemSlideTitle.textContent = slide.title;
+    systemSlideCaption.textContent = slide.caption;
+    systemSlideTrigger?.setAttribute(
+      "aria-label",
+      `Ampliar imagen: ${slide.title}`,
+    );
+
+    if (systemDots) {
+      systemDots.innerHTML = "";
+      role.slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `system-dot${idx === currentSlideIndex ? " is-active" : ""}`;
+        dot.setAttribute("aria-label", `Ir a imagen ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          currentSlideIndex = idx;
+          renderSlide();
+          syncLightbox();
+        });
+        systemDots.appendChild(dot);
+      });
+    }
+  };
+
+  const renderRole = (roleKey) => {
+    activeRoleKey = roleKey;
+    currentSlideIndex = 0;
+    const role = getActiveRole();
+
+    systemTabs.forEach((tab) => {
+      const selected = tab.dataset.role === roleKey;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+    });
+
+    if (systemRolePill) {
+      systemRolePill.innerHTML = `<i class="bi ${role.iconClass}" aria-hidden="true"></i><span>${role.roleTitle}</span>`;
+    }
+    if (systemRoleTitle) systemRoleTitle.textContent = role.roleTitle;
+    if (systemRoleDesc) systemRoleDesc.textContent = role.description;
+
+    if (systemHighlights) {
+      systemHighlights.innerHTML = role.highlights
+        .map(
+          (item) =>
+            `<li class="d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-wine mt-1" aria-hidden="true"></i><span>${item}</span></li>`,
+        )
+        .join("");
+    }
+
+    renderSlide();
+  };
+
+  const stepSlide = (delta) => {
+    const total = getActiveRole().slides.length;
+    currentSlideIndex = (currentSlideIndex + delta + total) % total;
+    renderSlide();
+    syncLightbox();
+  };
+
+  systemTabs.forEach((tab) => {
+    tab.addEventListener("click", () => renderRole(tab.dataset.role));
   });
-});
 
-document.addEventListener("keydown", (event) => {
-  if (!activeImageModal) return;
+  systemPrevBtn?.addEventListener("click", () => stepSlide(-1));
+  systemNextBtn?.addEventListener("click", () => stepSlide(1));
 
-  if (event.key === "Escape") {
-    closeImageModal();
-  } else if (
-    event.key === "Tab" &&
-    activeImageModal.contains(document.activeElement)
-  ) {
-    event.preventDefault();
-    activeImageModal.querySelector("img").focus();
+  const openLightbox = () => {
+    if (!systemLightboxEl) return;
+    isLightboxOpen = true;
+    syncLightbox();
+    if (!systemLightboxEl.open) {
+      systemLightboxEl.showModal();
+    }
+  };
+
+  const closeLightbox = () => {
+    if (systemLightboxEl?.open) {
+      systemLightboxEl.close();
+    }
+    isLightboxOpen = false;
+  };
+
+  systemSlideTrigger?.addEventListener("click", openLightbox);
+  systemSlideTrigger?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox();
+    }
+  });
+
+  lightboxCloseBtn?.addEventListener("click", closeLightbox);
+  systemLightboxEl?.addEventListener("click", (event) => {
+    if (event.target === systemLightboxEl) closeLightbox();
+  });
+  systemLightboxEl?.addEventListener("close", () => {
+    isLightboxOpen = false;
+  });
+
+  lightboxPrevBtn?.addEventListener("click", () => stepSlide(-1));
+  lightboxNextBtn?.addEventListener("click", () => stepSlide(1));
+
+  document.addEventListener("keydown", (event) => {
+    if (!isLightboxOpen) return;
+    if (event.key === "ArrowLeft") stepSlide(-1);
+    if (event.key === "ArrowRight") stepSlide(1);
+  });
+
+  systemCarouselCard?.addEventListener("mouseenter", () => {
+    isCarouselPaused = true;
+  });
+  systemCarouselCard?.addEventListener("mouseleave", () => {
+    isCarouselPaused = false;
+  });
+
+  if (!prefersReducedMotion) {
+    setInterval(() => {
+      if (!isCarouselPaused && !isLightboxOpen) {
+        stepSlide(1);
+      }
+    }, 3200);
   }
-});
+
+  renderRole("mozos");
+}
+
+// =========================================
+// 5. CARRUSEL INFINITO DE NUESTRO EQUIPO
+// =========================================
+
+const teamViewport = document.getElementById("team-viewport");
+const teamTrack = document.getElementById("team-track");
+const teamPrevBtn = document.getElementById("team-prev-btn");
+const teamNextBtn = document.getElementById("team-next-btn");
+const teamDots = document.getElementById("team-dots");
+
+if (teamViewport && teamTrack) {
+  const originalCards = Array.from(teamTrack.querySelectorAll(".team-card"));
+  const totalReal = originalCards.length;
+  const BUFFER = 5;
+
+  if (totalReal > 0) {
+    const headClones = originalCards.slice(-BUFFER).map((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.tabIndex = -1;
+      return clone;
+    });
+
+    const tailClones = originalCards.slice(0, BUFFER).map((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.tabIndex = -1;
+      return clone;
+    });
+
+    teamTrack.prepend(...headClones);
+    teamTrack.append(...tailClones);
+  }
+
+  const allCards = Array.from(teamTrack.querySelectorAll(".team-card"));
+  const teamCarouselWrap = teamViewport.parentElement;
+  let activeIndex = 0;
+  let trackCenterPos = BUFFER;
+  let touchStartX = 0;
+  let isTeamPaused = false;
+  let snapTimeout = null;
+  let teamAutoTimer = null;
+
+  const resetTeamAutoplay = () => {
+    if (prefersReducedMotion) return;
+    clearInterval(teamAutoTimer);
+    teamAutoTimer = setInterval(() => {
+      if (!isTeamPaused) {
+        moveTeam(1);
+      }
+    }, 2500);
+  };
+
+  const getVisibleCount = () => {
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 992) return 3;
+    return 5;
+  };
+
+  const renderTeamPosition = (animate = true) => {
+    const visible = getVisibleCount();
+    const half = Math.floor(visible / 2);
+    const startPos = trackCenterPos - half;
+    const endPos = startPos + visible - 1;
+
+    const firstCard = allCards[0];
+    const gap = parseFloat(getComputedStyle(teamTrack).gap) || 0;
+    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
+    const offset = startPos * (cardWidth + gap);
+
+    if (!animate || prefersReducedMotion) {
+      teamTrack.style.transition = "none";
+      teamTrack.style.transform = `translateX(-${offset}px)`;
+      void teamTrack.offsetWidth;
+      teamTrack.style.transition = "";
+    } else {
+      teamTrack.style.transform = `translateX(-${offset}px)`;
+    }
+
+    allCards.forEach((card, idx) => {
+      card.classList.remove("is-edge", "is-center");
+      if (visible >= 3) {
+        if (idx === startPos || idx === endPos) {
+          card.classList.add("is-edge");
+        } else if (idx === trackCenterPos) {
+          card.classList.add("is-center");
+        }
+      } else if (idx === trackCenterPos) {
+        card.classList.add("is-center");
+      }
+    });
+
+    if (teamDots) {
+      teamDots.innerHTML = "";
+      for (let i = 0; i < totalReal; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `team-dot${i === activeIndex ? " is-active" : ""}`;
+        dot.setAttribute("aria-label", `Ver integrante ${i + 1} de ${totalReal}`);
+        dot.addEventListener("click", () => {
+          clearTimeout(snapTimeout);
+          activeIndex = i;
+          trackCenterPos = BUFFER + i;
+          renderTeamPosition(true);
+          resetTeamAutoplay();
+        });
+        teamDots.appendChild(dot);
+      }
+    }
+  };
+
+  const moveTeam = (delta) => {
+    if (totalReal <= 1) return;
+    clearTimeout(snapTimeout);
+
+    activeIndex = (activeIndex + delta + totalReal) % totalReal;
+    trackCenterPos += delta;
+    renderTeamPosition(true);
+
+    if (trackCenterPos < BUFFER || trackCenterPos >= BUFFER + totalReal) {
+      snapTimeout = setTimeout(() => {
+        trackCenterPos = BUFFER + activeIndex;
+        renderTeamPosition(false);
+      }, 460);
+    }
+  };
+
+  teamPrevBtn?.addEventListener("click", () => {
+    moveTeam(-1);
+    resetTeamAutoplay();
+  });
+  teamNextBtn?.addEventListener("click", () => {
+    moveTeam(1);
+    resetTeamAutoplay();
+  });
+
+  (teamCarouselWrap || teamViewport).addEventListener("mouseenter", () => {
+    isTeamPaused = true;
+  });
+  (teamCarouselWrap || teamViewport).addEventListener("mouseleave", () => {
+    isTeamPaused = false;
+  });
+  (teamCarouselWrap || teamViewport).addEventListener("focusin", () => {
+    isTeamPaused = true;
+  });
+  (teamCarouselWrap || teamViewport).addEventListener("focusout", () => {
+    isTeamPaused = false;
+  });
+
+  teamViewport.addEventListener(
+    "touchstart",
+    (event) => {
+      isTeamPaused = true;
+      touchStartX = event.changedTouches[0].clientX;
+    },
+    { passive: true },
+  );
+
+  teamViewport.addEventListener(
+    "touchend",
+    (event) => {
+      const diffX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 40) {
+        moveTeam(diffX < 0 ? 1 : -1);
+      }
+      isTeamPaused = false;
+      resetTeamAutoplay();
+    },
+    { passive: true },
+  );
+
+  resetTeamAutoplay();
+
+  window.addEventListener("resize", () => renderTeamPosition(false));
+  renderTeamPosition(false);
+}
 
 // =========================================
 // 7. AÑO AUTOMÁTICO DEL FOOTER
 // =========================================
 
 const currentYear = document.getElementById("current-year");
-
-currentYear.textContent = new Date().getFullYear();
-
-// =========================================
-// 8. ENLACES PENDIENTES
-// =========================================
-
-const pendingLinks = document.querySelectorAll(".pending-link");
-
-pendingLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (link.getAttribute("href") === "#") {
-      event.preventDefault();
-    }
-  });
-});
-
-const linkedinLinks = document.querySelectorAll(
-  '.team-member[href*="linkedin.com"]',
-);
-
-linkedinLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    window.open(link.href, "_blank", "noopener,noreferrer");
-  });
-});
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
 
 // =========================================
-// 9. SCROLL SUAVE PERSONALIZADO
+// 8. SCROLL SUAVE PARA ANCLAS
 // =========================================
-
-const SCROLL_DURATION = 900; // milisegundos: más alto = más lento
-
-const header = document.querySelector(".header");
-
-let scrollAnimationFrame = null;
-
-// Arranca rápido y frena suave al llegar (como en las webs de Apple)
-const easeOutCubic = (progress) => 1 - Math.pow(1 - progress, 3);
-
-const cancelCustomScroll = () => {
-  cancelAnimationFrame(scrollAnimationFrame);
-  scrollAnimationFrame = null;
-};
-
-// Si la persona scrollea manualmente, se corta la animación
-["wheel", "touchstart"].forEach((eventName) => {
-  window.addEventListener(eventName, cancelCustomScroll, { passive: true });
-});
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
-  const targetId = link?.getAttribute("href").slice(1);
-  const target = targetId && document.getElementById(targetId);
+  const targetId = link?.getAttribute("href")?.slice(1);
+  const target = targetId ? document.getElementById(targetId) : null;
 
   if (!target) return;
 
   event.preventDefault();
-  cancelCustomScroll();
   history.pushState(null, "", `#${targetId}`);
-
-  const startY = window.scrollY;
+  const headerOffset = header ? header.offsetHeight : 0;
   const targetY =
-    target.getBoundingClientRect().top + startY - header.offsetHeight;
+    target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
-  const startTime = performance.now();
-
-  const animateScroll = (currentTime) => {
-    const progress = Math.min((currentTime - startTime) / SCROLL_DURATION, 1);
-    const newY = startY + (targetY - startY) * easeOutCubic(progress);
-
-    window.scrollTo({ top: newY, behavior: "instant" });
-
-    scrollAnimationFrame =
-      progress < 1 ? requestAnimationFrame(animateScroll) : null;
-  };
-
-  scrollAnimationFrame = requestAnimationFrame(animateScroll);
+  window.scrollTo({
+    top: targetY,
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
 });
 
 // =========================================
-// 10. APARICIÓN AL HACER SCROLL
+// 9. APARICIÓN AL HACER SCROLL
 // =========================================
 
-// Elementos que aparecen con fade + subida al entrar en pantalla.
-// Para animar algo nuevo, solo agregá su selector a esta lista.
 const REVEAL_SELECTORS = [
   ".hero-text",
   ".hero-image",
-  ".section-intro",
-  ".benefits-details h3",
   ".info-card",
-  ".feature-card",
-  ".system-heading",
-  ".role-card",
-  ".contact-heading",
-  ".contact-banner .container > p",
-  ".contact-options",
-  ".team h2",
-  ".team-members",
-  ".footer-content > *",
+  ".system-panel",
+  ".team-carousel",
 ];
-
-const REVEAL_STAGGER = 0.1; // segundos de diferencia entre elementos que entran juntos
 
 if (!prefersReducedMotion) {
   const revealObserver = new IntersectionObserver(
@@ -378,15 +577,12 @@ if (!prefersReducedMotion) {
       entries
         .filter((entry) => entry.isIntersecting)
         .forEach((entry, index) => {
-          entry.target.style.setProperty(
-            "--reveal-delay",
-            `${index * REVEAL_STAGGER}s`,
-          );
+          entry.target.style.setProperty("--reveal-delay", `${index * 0.06}s`);
           entry.target.classList.add("is-visible");
           revealObserver.unobserve(entry.target);
         });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
   );
 
   document.querySelectorAll(REVEAL_SELECTORS.join(",")).forEach((element) => {
@@ -396,34 +592,36 @@ if (!prefersReducedMotion) {
 }
 
 // =========================================
-// 11. EFECTO DEL HERO AL BAJAR
+// 10. EFECTO DEL HERO AL BAJAR
 // =========================================
 
-// Guarda en --hero-progress un valor de 0 a 1 según cuánto se bajó del hero.
-// El CSS usa ese valor para achicar y desvanecer el contenido.
 const hero = document.querySelector(".hero");
 const heroContent = document.querySelector(".hero-content");
 
-let heroProgress = 0;
-let heroUpdatePending = false;
+if (hero && heroContent && !prefersReducedMotion) {
+  let heroProgress = 0;
+  let heroUpdatePending = false;
 
-const updateHeroProgress = () => {
-  heroUpdatePending = false;
+  const updateHeroProgress = () => {
+    heroUpdatePending = false;
+    if (window.innerWidth < 768) {
+      if (heroProgress !== 0) {
+        heroProgress = 0;
+        heroContent.style.setProperty("--hero-progress", "0");
+      }
+      return;
+    }
 
-  const progress = Math.min(window.scrollY / hero.offsetHeight, 1);
+    const progress = Math.min(window.scrollY / hero.offsetHeight, 1);
+    if (progress === heroProgress) return;
+    heroProgress = progress;
+    heroContent.style.setProperty("--hero-progress", progress.toFixed(3));
+  };
 
-  if (progress === heroProgress) return;
-
-  heroProgress = progress;
-  heroContent.style.setProperty("--hero-progress", progress.toFixed(3));
-};
-
-if (!prefersReducedMotion) {
   window.addEventListener(
     "scroll",
     () => {
       if (heroUpdatePending) return;
-
       heroUpdatePending = true;
       requestAnimationFrame(updateHeroProgress);
     },
