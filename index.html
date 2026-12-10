@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,581 +7,838 @@
       name="description"
       content="Cheybel conecta el salón, la cocina y la caja de tu restaurante mediante tecnología NFC."
     />
+    <link rel="icon" type="image/png" href="./img/brand/Logo-Cheybel.png" />
     <title>Cheybel | Gestión inteligente para restaurantes</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
+    <link
+      rel="stylesheet"
+      href="lib/bootstrap-6.0.0/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="lib/bootstrap-icons-1.13.2/bootstrap-icons.min.css"
+    />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
   </head>
 
   <body>
     <!-- ================= NAVBAR ================= -->
-    <header class="header">
-      <nav class="navbar container">
-        <a href="#inicio" class="brand" aria-label="Cheybel - Inicio">
-          <!-- LOGO CHEYBEL: agregar ruta de imagen -->
-          <div class="logo-placeholder">
-
-            <img class="logo" src="img/logo.png" alt="Logo de Cheybel">
-          </div>
+    <header class="site-header sticky-top border-bottom">
+      <nav
+        class="navbar lg:navbar-expand container px-3 lg:px-0 py-2"
+        aria-label="Navegación principal"
+      >
+        <a
+          href="#inicio"
+          class="navbar-brand brand-divider pe-3 lg:pe-4 lg:me-3 d-flex align-items-center"
+          aria-label="Cheybel - Inicio"
+        >
+          <img class="logo" src="img/brand/logo.png" alt="Logo de Cheybel" />
         </a>
 
         <button
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Abrir menú"
+          class="navbar-toggler shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
           aria-expanded="false"
+          aria-label="Abrir menú"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <i class="bi bi-list fs-3" aria-hidden="true"></i>
         </button>
 
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#inicio" class="nav-link active">Inicio</a></li>
-          <li><a href="#beneficios" class="nav-link">Beneficios</a></li>
-          <li>
-            <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
-          </li>
-          <li><a href="#sistema" class="nav-link">Nuestro sistema</a></li>
-          <li>
-            <a href="#contacto" class="nav-contact">
-              Contactanos <span>→</span>
-            </a>
-          </li>
-        </ul>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul
+            class="navbar-nav ms-auto align-items-center gap-3 lg:gap-4 pt-2 lg:pt-0 pb-2 lg:pb-0"
+          >
+            <li class="nav-item">
+              <a href="#inicio" class="nav-link active">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a href="#beneficios" class="nav-link">Beneficios</a>
+            </li>
+            <li class="nav-item">
+              <a href="#sistema" class="nav-link">Nuestro sistema</a>
+            </li>
+            <li class="nav-item">
+              <a href="#equipo" class="nav-link">Equipo</a>
+            </li>
+            <li class="nav-item lg:ms-2 mt-2 lg:mt-0">
+              <a
+                href="#contacto"
+                class="btn btn-wine rounded-pill px-4 py-2 d-inline-flex align-items-center justify-content-center gap-2 w-100 lg:w-auto"
+              >
+                <span>Contactanos</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
       </nav>
     </header>
 
     <main>
       <!-- ================= INICIO ================= -->
-      <section class="hero section" id="inicio">
-        <div class="container hero-content">
-          <div class="hero-text">
-            <h1>
-              Tu restaurante<br />
-              más <span>conectado</span><br />
-              que nunca.
-            </h1>
+      <section class="hero section-pad d-flex align-items-center" id="inicio">
+        <div class="container">
+          <div class="row align-items-center g-5 hero-content">
+            <div class="col-12 lg:col-5 hero-text">
 
-            <p>
-              Cheybel conecta el salón, la cocina y la caja. Los pedidos se
-              toman en una tablet, llegan directo a la cocina y cada consumo de
-              la mesa queda asociado a la pulsera NFC asignada al cliente en una
-              mesa.
-            </p>
-          </div>
+              <h1 class="display-4 fw-semibold mb-4">
+                Tu restaurante<br />
+                más <span class="text-wine">conectado</span><br />
+                que nunca.
+              </h1>
 
-          <div class="hero-image">
-            <img
-              src="img/inicio.png"
-              alt="Equipo de salón y cocina trabajando en un restaurante"
-              class="hero-image-placeholder"
-            />
-            <div class="hero-image-decoration"></div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ================= BENEFICIOS ================= -->
-      <section class="benefits section" id="beneficios">
-        <div class="container benefits-content">
-          <div class="section-intro">
-            <h2>Beneficios</h2>
-
-            <p>
-              <span>Cheybel</span> digitaliza los pedidos lo cual te brinda mayor <span>organización</span>, <span>eficiencia</span> y <span>control</span> de tu negocio.
-            </p>
-            <br>
-            <p>
-              Además, ofrecemos una <span>experiencia</span> para tus clientes, mejorando la comunicación entre el salón y la cocina, y facilitando la división de cuentas grupales mediante <span>NFC</span>.
+              <p class="text-muted-brown fs-6 mb-4">
+                Cheybel conecta el salón, la cocina y la caja. Los pedidos se
+                toman en una tablet, llegan directo a la cocina y cada consumo
+                de la mesa queda asociado a la pulsera NFC asignada al cliente.
               </p>
-          </div>
 
-          <div class="benefits-details">
-            <h3>¿Qué <span>problemas</span> te resolvemos?</h3>
+              <div class="d-flex flex-wrap gap-3">
+                <a
+                  href="#sistema"
+                  class="btn btn-wine rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                >
+                  <i class="bi bi-display" aria-hidden="true"></i>
+                  Ver el sistema
+                </a>
+                <a
+                  href="#beneficios"
+                  class="btn btn-outline-wine rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                >
+                  Conocer más
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
 
-            <div class="cards-grid">
-              <article class="info-card">
-                <img
-                  src="img/advertencia.png"
-                  alt=""
-                  class="benefit-icon"
-                />
-                <h4>Demoras y errores en pedidos</h4>
-                <p>
-                  Agiliza el proceso y simplifica la comunicación entre mesa y
-                  cocina con la digitalización de pedidos.
-                </p>
-              </article>
-
-              <article class="info-card">
-                <img src="img/division.png" alt="" class="benefit-icon" />
-                <h4>División de las cuentas</h4>
-                <p>
-                  Cada pedido en una mesa se asocia a una tarjeta facilitando la
-                  división de las cuentas grupales.
-                </p>
-              </article>
-
-              <article class="info-card">
-                <img src="img/megafono.png" alt="" class="benefit-icon" />
-                <h4>Coordinación: Mesas y cocina</h4>
-                <p>
-                  Cada sector trabaja con la información actualizada de los
-                  pedidos sin depender del papel.
-                </p>
-              </article>
-
-              <article class="info-card">
-                <img src="img/papeles.png" alt="" class="benefit-icon" />
-                <h4>Seguimiento operativo</h4>
-                <p>
-                  Se registra cada movimiento realizado en el sistema,
-                  facilitando el seguimiento de todo el negocio.
-                </p>
-              </article>
+            <div class="col-12 lg:col-7 hero-image position-relative">
+              <img
+                src="img/brand/inicio.png"
+                alt="Equipo de salón y cocina trabajando en un restaurante"
+                class="hero-img w-100 shadow-lg"
+              />
+              <div class="hero-image-decoration" aria-hidden="true"></div>
             </div>
           </div>
         </div>
-
-
       </section>
 
-
-<!-- ================= FUNCIONALIDADES ================= -->
-<section class="features section" id="funcionalidades">
-
-    <div class="container features-content">
-
-        <div class="features-heading">
-            <h2>Funcionalidades</h2>
-
-            <p>
-                <span>Cheybel</span> cuenta con diferentes funcionalidades que
-                <span>ayudarán</span> en el flujo de trabajo de tus
-                empleados como en el control y las tomas de decisiones
-                en el negocio.
-            </p>
-        </div>
-
-        <div class="features-flow">
-
-            <!-- MOZOS -->
-            <article class="feature-item" tabindex="0">
-
-                <div class="feature-icon">
-                    <img src="img/mozo.png" alt="" class="feature-img">
-                </div>
-
-                <h3>Mozos</h3>
-
-                <div class="feature-tooltip">
-                    <p>
-                        el mozo toma pedidos, abre cuentas y asociaa consumos mediante pulseras NFC.
-                    </p>
-                </div>
-
-            </article>
-
-            <span class="feature-arrow">›</span>
-
-            <!-- COCINEROS -->
-            <article class="feature-item" tabindex="0">
-
-                <div class="feature-icon">
-                    <img src="img/chef.png" alt="" class="feature-img">
-                </div>
-
-
-                <h3>Cocineros</h3>
-
-                <div class="feature-tooltip">
-                    <p>
-                        El cocinero recibe el pedido y puede actualizar el estado de cada plato, organizando los pedidos pendientes de preparación.
-                    </p>
-                </div>
-
-            </article>
-
-            <span class="feature-arrow">›</span>
-
-            <!-- COMENSALES -->
-            <article class="feature-item" tabindex="0">
-
-                <div class="feature-icon">
-                    <img src="img/pedido.png" alt="" class="feature-img">
-                </div>
-
-                <h3>Comensales</h3>
-
-                <div class="feature-tooltip">
-                    <p>
-                        El comensal puede asociar su consumo a una tarjeta NFC asignada, lo cual facilita la división de cuentas grupales.
-                    </p>
-                </div>
-
-            </article>
-
-            <span class="feature-arrow">›</span>
-
-            <!-- CAJERO -->
-            <article class="feature-item" tabindex="0">
-
-                <div class="feature-icon">
-                    <img src="img/cajero.png" alt="" class="feature-img">
-                </div>
-
-                <h3>Cajero</h3>
-
-                <div class="feature-tooltip">
-                    <p>
-                        Caja puede consultar cuentas, realizar cobros parciales y totales, registrar movimientos y cerrar cuentas.
-                    </p>
-                </div>
-
-            </article>
-
-            <span class="feature-arrow">›</span>
-
-            <!-- ENCARGADO -->
-            <article class="feature-item" tabindex="0">
-
-                <div class="feature-icon">
-                    <img src="img/gerente-de-proyecto.png" alt="" class="feature-img">
-                </div>
-
-                <h3>Encargado</h3>
-
-                <div class="feature-tooltip">
-                    <p>
-                        El encargado puede gestionar el restaurante, supervisar el rendimiento del personal y tomar decisiones estratégicas basadas en datos.
-                    </p>
-                </div>
-
-            </article>
-
-        </div>
-        <div class="features-heading">
-            <p>
-                El <span>pedido</span> se digitaliza en el sistema y viaja a <span>cada sector del local</span>.
-            </p>
-        </div>
-
-    </div>
-
-
-</section>
-
-
-      <!-- ================= NUESTRO SISTEMA ================= -->
-      <section class="system section" id="sistema">
-        <div class="container system-content">
-          <div class="system-heading">
-            <h2>Nuestro <span>sistema</span></h2>
-
-            <p>
-              <strong>Cheybel</strong> es el sistema que te proporciona
-              diferentes pantallas que se adaptan a las necesidades de cada uno
-              de los roles dentro de tu negocio.
-            </p>
-          </div>
-
-          <div class="roles-carousel" role="region" aria-label="Carrusel de roles">
-            <button
-              class="roles-carousel-button"
-              type="button"
-              aria-label="Rol anterior"
-              data-direction="-1"
-              disabled
+      <!-- ================= BENEFICIOS (FONDO OSCURO) ================= -->
+      <section class="section-dark section-pad" id="beneficios">
+        <div class="container">
+          <div class="row align-items-stretch g-4 lg:g-5">
+            <div
+              class="col-12 lg:col-4 section-intro-col d-flex flex-column justify-content-center lg:pe-4"
             >
-              ‹
-            </button>
-
-            <div class="roles-track" tabindex="0" aria-label="Roles del sistema">
-              <div class="role-slide">
-                <article class="role-card">
-                  <div class="role-header">
-                    <h3>Mozos</h3>
-                    <button
-                      class="role-toggle"
-                      aria-label="Ver detalles de Mozos"
-                      aria-expanded="false"
-                    >
-                      <span>⌄</span>
-                    </button>
-                  </div>
-
-                  <div class="role-images">
-                    <img
-                      src="img/system_img/mozo1.png"
-                      alt="Pantalla del sistema para mozos, vista 1"
-                      tabindex="0"
-                    />
-                    <img
-                      src="img/system_img/mozo2.png"
-                      alt="Pantalla del sistema para mozos, vista 2"
-                      tabindex="0"
-                    />
-                  </div>
-
-                  <div class="role-description">
-                    <p>
-                      Gestión de mesas, apertura de cuentas, registro de pedidos y
-                      asociación de consumos mediante tarjetas NFC, todo desde una pantalla móvil.
-                    </p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="role-slide">
-                <article class="role-card">
-                  <div class="role-header">
-                    <h3>Cocinero</h3>
-                    <button
-                      class="role-toggle"
-                      aria-label="Ver detalles de Cocina"
-                      aria-expanded="false"
-                    >
-                      <span>⌄</span>
-                    </button>
-                  </div>
-
-                  <div class="role-images">
-                    <img
-                      src="img/system_img/Cocina1.png"
-                      alt="Pantalla del sistema para cocina, vista 1"
-                      tabindex="0"
-                    />
-                    <img
-                      src="img/system_img/cocina2.png"
-                      alt="Pantalla del sistema para cocina, vista 2"
-                      tabindex="0"
-                    />
-                  </div>
-
-                  <div class="role-description">
-                    <p>
-                      Visualización de pedidos, actualización de estados y
-                      organización de los pedidos pendientes de preparación.
-                    </p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="role-slide">
-                <article class="role-card">
-                  <div class="role-header">
-                    <h3>Cajero</h3>
-                    <button
-                      class="role-toggle"
-                      aria-label="Ver detalles de Caja"
-                      aria-expanded="false"
-                    >
-                      <span>⌄</span>
-                    </button>
-                  </div>
-
-                  <div class="role-images">
-                    <img
-                      src="img/system_img/caja1.png"
-                      alt="Pantalla del sistema para caja, vista 1"
-                      tabindex="0"
-                    />
-                    <img
-                      src="img/system_img/caja2.png"
-                      alt="Pantalla del sistema para caja, vista 2"
-                      tabindex="0"
-                    />
-                  </div>
-
-                  <div class="role-description">
-                    <p>
-                      Consulta de cuentas, cobros parciales, registro de movimientos
-                      y cierre de cuentas.
-                    </p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="role-slide">
-                <article class="role-card">
-                  <div class="role-header">
-                    <h3>Jefe</h3>
-                    <button
-                      class="role-toggle"
-                      aria-label="Ver detalles de Gerencia"
-                      aria-expanded="false"
-                    >
-                      <span>⌄</span>
-                    </button>
-                  </div>
-
-                  <div class="role-images">
-                    <img
-                      src="img/system_img/admin1.png"
-                      alt="Pantalla del sistema para administración, vista 1"
-                      tabindex="0"
-                    />
-                    <img
-                      src="img/system_img/admin2.png"
-                      alt="Pantalla del sistema para administración, vista 2"
-                      tabindex="0"
-                    />
-                  </div>
-
-                  <div class="role-description">
-                    <p>
-                      Administración general del restaurante, gestión de usuarios
-                      y presentación de datos para la toma de decisiones.
-                    </p>
-                  </div>
-                </article>
-              </div>
+              <h2 class="display-6 fw-semibold text-white mb-4">Beneficios</h2>
+              <p class="text-blush-soft mb-3">
+                <span class="text-blush fw-bold">Cheybel</span> digitaliza los
+                pedidos lo cual te brinda mayor
+                <span class="text-blush fw-bold">organización</span>,
+                <span class="text-blush fw-bold">eficiencia</span> y
+                <span class="text-blush fw-bold">control</span> de tu negocio.
+              </p>
+              <p class="text-blush-soft mb-0">
+                Además, ofrecemos una mejor
+                <span class="text-blush fw-bold">experiencia</span> para tus
+                clientes, optimizando la comunicación entre el salón y la
+                cocina, y facilitando la división de cuentas grupales mediante
+                <span class="text-blush fw-bold">NFC</span>.
+              </p>
             </div>
 
-            <button
-              class="roles-carousel-button"
-              type="button"
-              aria-label="Siguiente rol"
-              data-direction="1"
-            >
-              ›
-            </button>
+            <div class="col-12 lg:col-8">
+              <h3 class="h2 fw-semibold text-white mb-4">
+                ¿Qué <span class="text-blush">problemas</span> te resolvemos?
+              </h3>
+
+              <div class="row g-3">
+                <div class="col-12 sm:col-6">
+                  <article class="info-card h-100 p-4 rounded-4 text-center">
+                    <div class="card-icon-wrap mx-auto mb-3">
+                      <i
+                        class="bi bi-clock-history fs-4 text-wine"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <h4 class="h6 fw-bold text-wine mb-2">
+                      Demoras y errores en pedidos
+                    </h4>
+                    <p class="small text-muted-brown mb-0">
+                      Agiliza el proceso y simplifica la comunicación entre mesa
+                      y cocina con la digitalización de pedidos.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="col-12 sm:col-6">
+                  <article class="info-card h-100 p-4 rounded-4 text-center">
+                    <div class="card-icon-wrap mx-auto mb-3">
+                      <i
+                        class="bi bi-pie-chart-fill fs-4 text-wine"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <h4 class="h6 fw-bold text-wine mb-2">
+                      División de las cuentas
+                    </h4>
+                    <p class="small text-muted-brown mb-0">
+                      Cada pedido en una mesa se asocia a una pulsera
+                      facilitando la división de las cuentas grupales.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="col-12 sm:col-6">
+                  <article class="info-card h-100 p-4 rounded-4 text-center">
+                    <div class="card-icon-wrap mx-auto mb-3">
+                      <i
+                        class="bi bi-megaphone-fill fs-4 text-wine"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <h4 class="h6 fw-bold text-wine mb-2">
+                      Coordinación: Mesas y cocina
+                    </h4>
+                    <p class="small text-muted-brown mb-0">
+                      Cada sector trabaja con la información actualizada de los
+                      pedidos sin depender del papel.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="col-12 sm:col-6">
+                  <article class="info-card h-100 p-4 rounded-4 text-center">
+                    <div class="card-icon-wrap mx-auto mb-3">
+                      <i
+                        class="bi bi-clipboard-data-fill fs-4 text-wine"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <h4 class="h6 fw-bold text-wine mb-2">
+                      Seguimiento operativo
+                    </h4>
+                    <p class="small text-muted-brown mb-0">
+                      Se registra cada movimiento realizado en el sistema,
+                      facilitando el seguimiento de todo el negocio.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-
       </section>
 
-      <!-- ================= CONTACTO ================= -->
-      <section class="contact section" id="contacto">
-        <div class="contact-heading container">
-          <h2>Contactanos</h2>
-        </div>
-
-        <div class="contact-banner">
-          <div class="container">
-            <p>
-              ¿Estás listo para transformar tu negocio? Comunicate con nuestro
-              equipo.
+      <!-- ================= NUESTRO SISTEMA (FONDO CLARO) ================= -->
+      <section class="section-pad" id="sistema">
+        <div class="container">
+          <div class="text-center mx-auto mb-4" style="max-width: 680px">
+            <h2 class="display-6 fw-semibold text-brown mb-2">
+              Nuestro <span class="text-wine">sistema</span>
+            </h2>
+            <p class="text-muted-brown mb-0">
+              Cada rol del restaurante cuenta con una interfaz clara y adaptada
+              a sus tareas diarias.
             </p>
+          </div>
 
-            <div class="contact-options">
-              <div class="contact-option">
-                <img src="img/mensaje.png" alt="" class="contact-icon" />
-                <p class="contact-description">
-                  Mandanos tu consulta al siguiente gmail: <br><br>
-                  <b>codelab_team@googlegroups.com</b>
-                </p>
-              </div>
+          <div class="d-flex justify-content-center mb-4">
+            <div
+              class="system-tabs p-1 rounded-4 d-flex flex-wrap justify-content-center gap-1"
+              role="tablist"
+              aria-label="Roles del sistema"
+            >
+              <button
+                type="button"
+                class="btn system-tab is-active rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                role="tab"
+                aria-selected="true"
+                data-role="mozos"
+              >
+                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                <span>Mozos</span>
+              </button>
+              <button
+                type="button"
+                class="btn system-tab rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                role="tab"
+                aria-selected="false"
+                data-role="cocinero"
+              >
+                <i class="bi bi-fire" aria-hidden="true"></i>
+                <span>Cocinero</span>
+              </button>
+              <button
+                type="button"
+                class="btn system-tab rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                role="tab"
+                aria-selected="false"
+                data-role="cajero"
+              >
+                <i class="bi bi-credit-card" aria-hidden="true"></i>
+                <span>Cajero</span>
+              </button>
+              <button
+                type="button"
+                class="btn system-tab rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2 fw-bold"
+                role="tab"
+                aria-selected="false"
+                data-role="dueno"
+              >
+                <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                <span>Dueño</span>
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- EQUIPO CODELAB -->
-        <div class="team container">
-          <h2>Nuestro <span>equipo</span></h2>
-          <p>
-            Conocenos más a fondo, y descubrí quiénes están detrás de este proyecto.
-          </p> <br>
           <div
-            class="team-members"
-            role="region"
-            aria-label="Perfiles del equipo"
+            class="system-panel bg-white text-brown rounded-4 p-4 lg:p-5 shadow-lg"
+            role="tabpanel"
+            id="system-panel"
           >
-            <a
-              href="https://www.linkedin.com/in/katherine-sueldo-161a02336/"
-              class="team-member pending-link"
-              target="_blank"
-              rel="noopener noreferrer"
+            <div class="row align-items-center g-4 lg:g-5">
+              <div class="col-12 lg:col-5">
+                <span
+                  class="badge rounded-pill bg-blush text-wine px-3 py-2 mb-3 d-inline-flex align-items-center gap-2 fw-bold"
+                  id="system-role-pill"
+                >
+                  <i class="bi bi-person-badge" aria-hidden="true"></i>
+                  <span>ROL: Mozos</span>
+                </span>
+                <h3
+                  id="system-role-title"
+                  class="h2 fw-semibold text-brown mb-3"
+                >
+                  ROL: Mozos
+                </h3>
+                <p id="system-role-desc" class="text-muted-brown mb-4">
+                  Tomá pedidos desde una tablet en segundos, asigná consumos
+                  individuales a la pulsera NFC de cada comensal y visualizá el
+                  estado de tus mesas en tiempo real.
+                </p>
+
+                <ul
+                  class="list-unstyled d-flex flex-column gap-2 mb-0 text-brown"
+                  id="system-highlights"
+                >
+                  <li class="d-flex align-items-start gap-2">
+                    <i
+                      class="bi bi-check-circle-fill text-wine mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span>Toma de pedidos rápida sin errores de escritura</span>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i
+                      class="bi bi-check-circle-fill text-wine mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span>Asociación directa a pulsera NFC por cliente</span>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i
+                      class="bi bi-check-circle-fill text-wine mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span>Alertas instantáneas cuando un plato está listo</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="col-12 lg:col-7">
+                <div
+                  class="p-2 rounded-4 border bg-white shadow"
+                  id="system-carousel-card"
+                >
+                  <div
+                    class="system-slide-trigger position-relative rounded-3 overflow-hidden"
+                    id="system-slide-trigger"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Ampliar imagen del sistema"
+                  >
+                    <div class="system-slide-frame">
+                      <img
+                        id="system-slide-img"
+                        src="img/system/mozo1.png"
+                        alt="Vista de Salón y Mesas"
+                      />
+                      <div class="system-slide-overlay">
+                        <p
+                          class="fw-bold text-white mb-0 small"
+                          id="system-slide-title"
+                        >
+                          Vista de Salón y Mesas
+                        </p>
+                        <p
+                          class="text-blush mb-0"
+                          style="font-size: 12px"
+                          id="system-slide-caption"
+                        >
+                          Visualizá mesas libres, ocupadas y pedidos en tiempo
+                          real desde la tablet.
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      class="system-expand-badge badge rounded-2 px-2 py-2 d-inline-flex align-items-center gap-1"
+                    >
+                      <i
+                        class="bi bi-arrows-fullscreen"
+                        aria-hidden="true"
+                      ></i>
+                      <span class="d-none sm:d-inline">Ver grande</span>
+                    </span>
+                  </div>
+
+                  <div
+                    class="d-flex align-items-center justify-content-between px-2 pt-3 pb-1"
+                  >
+                    <div
+                      class="d-flex align-items-center gap-2"
+                      id="system-dots"
+                      aria-label="Seleccionar captura"
+                    ></div>
+                    <div class="d-flex align-items-center gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-wine rounded-3"
+                        id="system-prev-btn"
+                        aria-label="Imagen anterior"
+                      >
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-wine rounded-3"
+                        id="system-next-btn"
+                        aria-label="Siguiente imagen"
+                      >
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NUESTRO EQUIPO (FONDO OSCURO) ================= -->
+      <section class="section-dark section-pad" id="equipo">
+        <div class="container">
+          <div class="text-center mx-auto mb-5" style="max-width: 620px">
+            <h2 class="display-6 fw-semibold text-white mb-2">
+              Nuestro <span class="text-blush">equipo</span>
+            </h2>
+            <p class="text-blush-soft mb-0">
+              Conocenos más a fondo y descubrí quiénes están detrás de este
+              proyecto.
+            </p>
+          </div>
+
+          <div
+            class="d-flex align-items-center gap-2 md:gap-3"
+            role="region"
+            aria-label="Carrusel de integrantes del equipo"
+          >
+            <button
+              type="button"
+              class="btn btn-outline-wine rounded-circle team-carousel-btn d-inline-flex align-items-center justify-content-center flex-shrink-0"
+              id="team-prev-btn"
+              aria-label="Integrante anterior"
             >
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>Katherine Rocio Sueldo </span>
-            </a>
-            <a href="https://www.linkedin.com/in/maria-olivia-hanczyc-romairone/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>María Olivia Hanczyc Romairone</span>
-            </a>
-            <a href="https://www.linkedin.com/in/milagros-soledad-quispe-5a3593376/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>Milagros Soledad Quispe</span>
-            </a>
-            <a href="https://www.linkedin.com/in/giuliana-tarquiola-713257426/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>Giuliana Tarquiola</span>
-            </a>
-            <a href="https://www.linkedin.com/in/miguelmamaniciotta/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>José Miguel Mamani ciotta</span>
-            </a>
-            <a href="http://www.linkedin.com/in/ianruizdiaz" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span> Ian Ruiz Diaz</span>
-            </a>
-            <a href="https://www.linkedin.com/in/iv%C3%A1n-gonz%C3%A1lez-fern%C3%A1ndez-56874928b/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span> Iván González Fernández</span>
-            </a>
-            <a href="https://www.linkedin.com/in/rodrigo-alfredo-vega/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>Rodrigo Alfredo Vega</span>
-            </a>
-            <a href="https://www.linkedin.com/in/hectordanielmedina/" class="team-member pending-link">
-              <img src="img/linkedin.png" alt="" class="team-photo-placeholder" />
-              <span>Héctor Daniel Medina</span>
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="team-viewport flex-grow-1" id="team-viewport">
+              <div class="team-track d-flex align-items-stretch" id="team-track">
+                <a
+                  href="https://www.linkedin.com/in/katherine-sueldo-161a02336/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Katherine.webp"
+                      alt="Katherine Rocio Sueldo"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Katherine Rocio Sueldo</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/maria-olivia-hanczyc-romairone/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Olivia.webp"
+                      alt="María Olivia Hanczyc Romairone"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >María Olivia Hanczyc Romairone</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/milagros-soledad-quispe-5a3593376/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Milagros.webp"
+                      alt="Milagros Soledad Quispe"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Milagros Soledad Quispe</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/giuliana-tarquiola-713257426/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Giuliana.webp"
+                      alt="Giuliana Tarquiola"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Giuliana Tarquiola</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/miguelmamaniciotta/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/JoseMiguel.webp"
+                      alt="José Miguel Mamani Ciotta"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >José Miguel Mamani Ciotta</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/ianruizdiaz"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Ian.webp"
+                      alt="Ian Ruiz Diaz"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Ian Ruiz Diaz</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/iv%C3%A1n-gonz%C3%A1lez-fern%C3%A1ndez-56874928b/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Ivan.webp"
+                      alt="Iván González Fernández"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Iván González Fernández</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/rodrigo-alfredo-vega/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Rodrigo.webp"
+                      alt="Rodrigo Alfredo Vega"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Rodrigo Alfredo Vega</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/hectordanielmedina/"
+                  class="team-card bg-white rounded-4 p-3 text-center border shadow-sm d-flex flex-column align-items-center gap-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="team-avatar">
+                    <img
+                      src="img/team/Hector.webp"
+                      alt="Héctor Daniel Medina"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="team-name fw-bold small text-brown"
+                    >Héctor Daniel Medina</span
+                  >
+                  <span
+                    class="team-linkedin badge rounded-pill bg-blush text-wine mt-auto px-3 py-2 d-inline-flex align-items-center gap-1"
+                  >
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-outline-wine rounded-circle team-carousel-btn d-inline-flex align-items-center justify-content-center flex-shrink-0"
+              id="team-next-btn"
+              aria-label="Siguiente integrante"
+            >
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div
+            class="d-flex justify-content-center align-items-center gap-2 mt-4"
+            id="team-dots"
+            aria-label="Indicadores del carrusel de equipo"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACTO (FONDO VINO) ================= -->
+      <section class="section-wine section-pad text-white text-center" id="contacto">
+        <div class="container">
+          <h2 class="display-6 fw-semibold text-white mb-3">Contactanos</h2>
+          <p class="text-blush mx-auto mb-4" style="max-width: 560px">
+            ¿Estás listo para transformar tu negocio? Comunicate con nuestro
+            equipo.
+          </p>
+
+          <div class="d-flex flex-column align-items-center gap-3">
+            <p class="mb-0 text-white-soft">
+              Mandanos tu consulta a nuestro correo:
+            </p>
+            <a
+              href="mailto:codelab_team@googlegroups.com"
+              class="btn btn-cream rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm"
+            >
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              <span>codelab_team@googlegroups.com</span>
             </a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer">
-      <div class="container footer-content">
-        <div class="footer-brand">
-          <img
-            src="img/logo.png"
-            alt="Logo de Cheybel"
-            class="footer-logo-placeholder"
-          />
-
-          <p>Tecnología para una mejor gestión gastronómica.</p>
+    <!-- ================= LIGHTBOX DIALOG (BOOTSTRAP 6) ================= -->
+    <dialog
+      class="dialog dialog-xl lightbox-dialog border-0 rounded-4 p-4"
+      id="system-lightbox"
+      aria-labelledby="lightbox-title"
+      aria-describedby="lightbox-desc"
+    >
+      <div class="dialog-header border-0 pb-2 px-0 pt-0 d-flex align-items-start gap-3">
+        <div>
+          <h4 id="lightbox-title" class="dialog-title fw-semibold fs-4 text-white mb-1">
+            Vista de Salón y Mesas
+          </h4>
+          <p id="lightbox-desc" class="text-blush small mb-0">
+            ROL: Mozos — Visualizá mesas en tiempo real.
+          </p>
         </div>
+        <button
+          type="button"
+          class="btn-close btn-close-white ms-auto"
+          id="lightbox-close"
+          data-bs-dismiss="dialog"
+          aria-label="Cerrar vista ampliada"
+        ></button>
+      </div>
 
-        <div class="footer-navigation">
-          <h3>Navegación</h3>
-
-          <a href="#inicio">Inicio</a>
-          <a href="#beneficios">Beneficios</a>
-          <a href="#funcionalidades">Funcionalidades</a>
-          <a href="#sistema">Nuestro sistema</a>
-          <a href="#contacto">Contacto</a>
-        </div>
-
-        <div class="footer-team">
-          <img
-            src="img/CodeLab.png"
-            alt="Logo de CodeLab"
-            class="codelab-logo-placeholder"
-          />
-
-          <p>Desarrollado por el grupo CodeLab.</p>
+      <div class="dialog-body px-0 py-2">
+        <div class="lightbox-media rounded-3" id="lightbox-media">
+          <img id="lightbox-img" src="img/system/mozo1.png" alt="" />
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <p>
-          © <span id="current-year"></span> Cheybel. Todos los derechos
-          reservados.
-        </p>
+      <div
+        class="dialog-footer border-0 px-0 pb-0 pt-3 d-flex flex-column sm:flex-row justify-content-between align-items-center gap-2"
+      >
+        <span class="small text-white-soft" id="lightbox-counter">
+          Imagen 1 de 2
+        </span>
+        <div class="d-flex align-items-center flex-wrap justify-content-center gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-light-custom rounded-3 d-inline-flex align-items-center gap-1"
+            id="lightbox-zoom"
+            aria-pressed="false"
+          >
+            <i class="bi bi-zoom-in" aria-hidden="true"></i>
+            <span>Ampliar</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-light-custom rounded-3 d-inline-flex align-items-center gap-1"
+            id="lightbox-prev"
+          >
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span>Anterior</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-wine rounded-3 d-inline-flex align-items-center gap-1"
+            id="lightbox-next"
+          >
+            <span>Siguiente</span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer border-top">
+      <div class="container pt-5 pb-4">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 md:col-4">
+            <div class="mb-3">
+              <img
+                src="img/brand/logo.png"
+                alt="Logo de Cheybel"
+                class="footer-brand-logo"
+              />
+            </div>
+            <p class="small text-blush-soft mb-0" style="max-width: 290px">
+              Sistema integral para restaurantes que conecta salón, cocina y
+              caja mediante tecnología para agilizar cada servicio.
+            </p>
+          </div>
+
+          <div class="d-none md:d-block md:col-4" aria-hidden="true"></div>
+
+          <div class="col-12 md:col-4 md:text-end md:ms-auto">
+            <div class="mb-3 d-flex md:justify-content-end">
+              <img
+                src="img/brand/CodeLab.png"
+                alt="Logo de Codelab"
+                class="footer-brand-logo"
+              />
+            </div>
+            <p
+              class="small text-blush-soft md:ms-auto mb-0"
+              style="max-width: 290px"
+            >
+              Equipo de desarrollo Codelab, enfocado en crear soluciones
+              tecnológicas modernas, rápidas y pensadas para potenciar negocios.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-divider mt-5 pt-4 d-flex flex-column sm:flex-row align-items-center justify-content-between gap-2">
+          <p class="mb-0 small text-blush-muted">
+            © <span id="current-year"></span> Cheybel — Codelab. Todos los
+            derechos reservados.
+          </p>
+        </div>
       </div>
     </footer>
   </body>
