@@ -33,19 +33,19 @@
     <!-- ================= NAVBAR ================= -->
     <header class="site-header sticky-top border-bottom">
       <nav
-        class="navbar lg:navbar-expand container py-2"
+        class="navbar lg:navbar-expand container px-3 lg:px-0 py-2"
         aria-label="Navegación principal"
       >
         <a
           href="#inicio"
-          class="navbar-brand brand-divider lg:pe-4 lg:me-3 d-flex align-items-center"
+          class="navbar-brand brand-divider pe-3 lg:pe-4 lg:me-3 d-flex align-items-center"
           aria-label="Cheybel - Inicio"
         >
           <img class="logo" src="img/brand/logo.png" alt="Logo de Cheybel" />
         </a>
 
         <button
-          class="navbar-toggler border-0 shadow-none"
+          class="navbar-toggler shadow-none"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#mainNavbar"
@@ -53,12 +53,12 @@
           aria-expanded="false"
           aria-label="Abrir menú"
         >
-          <i class="bi bi-list fs-1 text-wine" aria-hidden="true"></i>
+          <i class="bi bi-list fs-3" aria-hidden="true"></i>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
           <ul
-            class="navbar-nav ms-auto lg:align-items-center gap-2 lg:gap-4 pt-3 lg:pt-0 pb-2 lg:pb-0"
+            class="navbar-nav ms-auto align-items-center gap-3 lg:gap-4 pt-2 lg:pt-0 pb-2 lg:pb-0"
           >
             <li class="nav-item">
               <a href="#inicio" class="nav-link active">Inicio</a>
@@ -717,11 +717,11 @@
               Mandanos tu consulta a nuestro correo:
             </p>
             <a
-              href="#"
+              href="mailto:codelab_team@googlegroups.com"
               class="btn btn-cream rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm"
             >
               <i class="bi bi-envelope-fill" aria-hidden="true"></i>
-              <span>GMAIL1</span>
+              <span>codelab_team@googlegroups.com</span>
             </a>
           </div>
         </div>
@@ -754,7 +754,7 @@
       </div>
 
       <div class="dialog-body px-0 py-2">
-        <div class="lightbox-media rounded-3">
+        <div class="lightbox-media rounded-3" id="lightbox-media">
           <img id="lightbox-img" src="img/system/mozo1.png" alt="" />
         </div>
       </div>
@@ -765,7 +765,16 @@
         <span class="small text-white-soft" id="lightbox-counter">
           Imagen 1 de 2
         </span>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center flex-wrap justify-content-center gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-light-custom rounded-3 d-inline-flex align-items-center gap-1"
+            id="lightbox-zoom"
+            aria-pressed="false"
+          >
+            <i class="bi bi-zoom-in" aria-hidden="true"></i>
+            <span>Ampliar</span>
+          </button>
           <button
             type="button"
             class="btn btn-sm btn-outline-light-custom rounded-3 d-inline-flex align-items-center gap-1"

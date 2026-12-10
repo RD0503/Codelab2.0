@@ -193,8 +193,10 @@ const systemLightboxEl = document.getElementById("system-lightbox");
 const lightboxCloseBtn = document.getElementById("lightbox-close");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxDesc = document.getElementById("lightbox-desc");
+const lightboxMedia = document.getElementById("lightbox-media");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCounter = document.getElementById("lightbox-counter");
+const lightboxZoomBtn = document.getElementById("lightbox-zoom");
 const lightboxPrevBtn = document.getElementById("lightbox-prev");
 const lightboxNextBtn = document.getElementById("lightbox-next");
 
@@ -203,13 +205,30 @@ if (systemTabs.length && systemSlideImg) {
   let currentSlideIndex = 0;
   let isCarouselPaused = false;
   let isLightboxOpen = false;
+  let isLightboxZoomed = false;
 
   const getActiveRole = () => ROLES_DATA[activeRoleKey];
+
+  const setLightboxZoom = (zoomed) => {
+    isLightboxZoomed = zoomed;
+    lightboxMedia?.classList.toggle("is-zoomed", zoomed);
+    if (lightboxMedia) {
+      lightboxMedia.scrollLeft = 0;
+      lightboxMedia.scrollTop = 0;
+    }
+    if (lightboxZoomBtn) {
+      lightboxZoomBtn.setAttribute("aria-pressed", String(zoomed));
+      lightboxZoomBtn.innerHTML = zoomed
+        ? '<i class="bi bi-zoom-out" aria-hidden="true"></i><span>Ajustar</span>'
+        : '<i class="bi bi-zoom-in" aria-hidden="true"></i><span>Ampliar</span>';
+    }
+  };
 
   const syncLightbox = () => {
     if (!isLightboxOpen) return;
     const role = getActiveRole();
     const slide = role.slides[currentSlideIndex];
+    setLightboxZoom(false);
     lightboxTitle.textContent = slide.title;
     lightboxDesc.textContent = `${role.roleTitle} — ${slide.caption}`;
     lightboxImg.src = slide.image;
@@ -301,6 +320,7 @@ if (systemTabs.length && systemSlideImg) {
   };
 
   const closeLightbox = () => {
+    setLightboxZoom(false);
     if (systemLightboxEl?.open) {
       systemLightboxEl.close();
     }
@@ -320,7 +340,15 @@ if (systemTabs.length && systemSlideImg) {
     if (event.target === systemLightboxEl) closeLightbox();
   });
   systemLightboxEl?.addEventListener("close", () => {
+    setLightboxZoom(false);
     isLightboxOpen = false;
+  });
+
+  lightboxZoomBtn?.addEventListener("click", () => {
+    setLightboxZoom(!isLightboxZoomed);
+  });
+  lightboxImg?.addEventListener("click", () => {
+    setLightboxZoom(!isLightboxZoomed);
   });
 
   lightboxPrevBtn?.addEventListener("click", () => stepSlide(-1));
